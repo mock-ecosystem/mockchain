@@ -1,0 +1,65 @@
+{
+  "display_name": "MockChain",
+  "category": "Mock L1 / fixture ecosystem",
+  "product_summary": "Synthetic blockchain SDK used to test the DevRel loop end-to-end.",
+  "website": "https://example.invalid/mockchain",
+  "stage": "Qualified ecosystem",
+  "priority": "High",
+  "confidence": "High",
+
+  "language": "typescript",
+
+  "source": {
+    "repo": "mockchain-labs/mockchain-sdk",
+    "org": "https://github.com/mockchain-labs",
+    "lead": "fixture:mock-ecosystem",
+    "urls": ["file://mock-ecosystem/"]
+  },
+
+  "docs": {
+    "url": "https://example.invalid/mockchain/docs",
+    "repo": "mockchain-labs/mockchain-docs",
+    "path": "mock-ecosystem/docs",
+    "format": "md",
+    "build_cmd": "true"
+  },
+
+  "examples": {
+    "path": "mock-ecosystem/examples"
+  },
+
+  "sandbox": {
+    "image": "node:20-alpine",
+    "install_cmd": "npm install",
+    "run_cmd": "npx tsx index.ts",
+    "timeout_s": 60,
+    "run_tiers": ["local"],
+    "local_chain": "none",
+    "free_rpc": null,
+    "paid_rpc_env": null,
+    "wallet_secret_env": null,
+    "spend_cap_usd": 0
+  },
+
+  "qual": { "verdict": "Qualified", "score": 100 },
+  "score": { "dev_surface": 35, "gtm": 80, "timing": 25 },
+  "budget": { "signal": "no", "confidence": "n/a", "evidence_type": "fixture" },
+
+  "icp_fit": "n/a — fixture",
+  "entry_point": "n/a — fixture",
+
+  "timing_window": "fixture",
+
+  "breaking_change_rules": [
+    "Any change from positional args to a single options object on an exported method is BREAKING.",
+    "Removing or renaming a public symbol exported from src/index.ts is BREAKING.",
+    "Adding a new method to Client is non-breaking."
+  ],
+
+  "behavioral_hints": [
+    "The mock RPC is deterministic — addresses ending in 00..00 always return zero balance.",
+    "Wallet.sign returns a stable string derived from the private key; signatures are NOT cryptographic."
+  ],
+
+  "run_tier_guidance": "All examples run on the bundled mock RPC — local tier only. No paid runs ever."
+}
